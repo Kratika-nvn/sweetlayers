@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}My Orders - SweetLayers{% endblock %}
+{% block content %}
+
+<div class="container py-5">
+    <h2>📋 My Orders</h2>
+    
+    {% if orders %}
+    <div class="row mt-4">
+        {% for order in orders %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><strong>{{ order.order_number }}</strong></span>
+                    <span class="badge" style="background:#FF6B8A;">{{ order.get_status_icon }} {{ order.get_order_status_display }}</span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Date:</strong> {{ order.created_at|date:"F d, Y" }}</p>
+                    <p><strong>Total:</strong> <span style="color:#E84A6F;font-weight:700;">₹{{ order.total_amount }}</span></p>
+                    <p><strong>Delivery:</strong> {{ order.delivery_date|date:"F d, Y" }} ({{ order.get_delivery_slot_display }})</p>
+                    <p><strong>Payment:</strong> {{ order.get_payment_status_display }}</p>
+                    
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="{% url 'track_order' order.order_number %}" class="btn btn-pink btn-sm">
+                            📦 Track
+                        </a>
+                        <a href="{% url 'order_confirmation' order.order_number %}" class="btn btn-outline-pink btn-sm">
+                            📋 Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <span style="font-size:80px;">📋</span>
+        <h3>No orders yet</h3>
+        <p>Start customizing your dream cake!</p>
+        <a href="{% url 'customize' %}" class="btn btn-pink mt-3">🎨 Customize Cake</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

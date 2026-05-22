@@ -1,0 +1,535 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}SweetLayers - Home{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section style="background:linear-gradient(135deg, #FFF0F5 0%, #FFE4E1 100%);
+                min-height:90vh;
+                display:flex;
+                align-items:center;
+                overflow:hidden;
+                position:relative;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6" style="z-index:2;">
+                <h1 style="font-size:3rem;font-weight:800;line-height:1.2;">
+                    Design Your <span style="color:#FF6B8A;">Dream Cake</span> Layer by Layer
+                </h1>
+                <p class="lead mt-3" style="color:#666;font-size:1.1rem;">
+                    Create personalized cakes for every occasion. Choose flavors, shapes, toppings, and more!
+                </p>
+                <a href="{% url 'customize' %}"
+                   style="display:inline-block;
+                          background:#FF6B8A;
+                          color:white;
+                          padding:15px 35px;
+                          border-radius:50px;
+                          text-decoration:none;
+                          font-weight:700;
+                          font-size:1.1rem;
+                          margin-top:20px;
+                          box-shadow:0 8px 25px rgba(255,107,138,0.4);">
+                    🎨 Start Customizing
+                </a>
+            </div>
+
+            <!-- IMAGE SIDE -->
+            <div class="col-md-6" style="position:relative;
+                                          display:flex;
+                                          justify-content:center;
+                                          align-items:center;">
+                <div style="position:absolute;
+                            width:450px;
+                            height:450px;
+                            background:rgba(255,107,138,0.15);
+                            border-radius:50%;
+                            z-index:0;">
+                </div>
+
+                <img src="{% static 'images/main.webp' %}"
+                     alt="Dream Cake"
+                     style="width:100%;
+                            max-width:500px;
+                            height:550px;
+                            object-fit:cover;
+                            object-position:center;
+                            border-radius:40% 60% 60% 40% / 40% 40% 60% 60%;
+                            position:relative;
+                            z-index:1;
+                            box-shadow:0 20px 60px rgba(255,107,138,0.3);">
+
+                <!-- 100% Eggless Badge -->
+                <div style="position:absolute;
+                            top:150px;
+                            left:20px;
+                            background:white;
+                            padding:10px 18px;
+                            border-radius:50px;
+                            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+                            font-weight:700;
+                            font-size:14px;
+                            color:#4CAF50;
+                            z-index:2;">
+                    🥚 100% Eggless
+                </div>
+
+                <!-- Rating Badge -->
+                <div style="position:absolute;
+                            top:40px;
+                            right:20px;
+                            background:white;
+                            padding:10px 18px;
+                            border-radius:50px;
+                            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+                            font-weight:700;
+                            font-size:14px;
+                            z-index:2;">
+                    ⭐ 4.9 Rating
+                </div>
+
+                <!-- 500+ Designs Badge -->
+                <div style="position:absolute;
+                            bottom:60px;
+                            left:20px;
+                            background:white;
+                            padding:10px 18px;
+                            border-radius:50px;
+                            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+                            font-weight:700;
+                            font-size:14px;
+                            z-index:2;">
+                    🎂 500+ Designs
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section style="padding:60px 0;background:#FFF9FB;">
+    <div class="container">
+        <h2 class="text-center mb-4" style="font-weight:800;">Cake Categories</h2>
+        <div class="row justify-content-center">
+            {% for cat in categories %}
+            <div class="col-4 col-md-2 text-center mb-3">
+                <div style="background:white;
+                            border-radius:15px;
+                            padding:20px 10px;
+                            box-shadow:0 2px 15px rgba(0,0,0,0.08);
+                            transition:transform 0.2s;
+                            cursor:pointer;"
+                     onmouseover="this.style.transform='translateY(-5px)'"
+                     onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:40px;">{{ cat.icon }}</div>
+                    <small style="font-weight:600;color:#444;">{{ cat.name }}</small>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Cakes -->
+<section style="padding:60px 0;background:white;">
+    <div class="container">
+        <h2 class="text-center mb-4" style="font-weight:800;">Featured Cakes</h2>
+        <div class="row">
+            {% for cake in featured_cakes %}
+            <div class="col-md-4 mb-4">
+                <div style="border-radius:20px;
+                            overflow:hidden;
+                            box-shadow:0 4px 20px rgba(0,0,0,0.1);
+                            background:white;
+                            height:100%;
+                            transition:transform 0.2s;"
+                     onmouseover="this.style.transform='translateY(-8px)'"
+                     onmouseout="this.style.transform='translateY(0)'">
+
+                    {% if cake.name == "Chocolate Delight" %}
+                        <img src="{% static 'images/chocolate.jpg' %}"
+                             alt="{{ cake.name }}"
+                             style="height:220px;width:100%;object-fit:cover;object-position:center;display:block;">
+                    {% elif cake.name == "Red Velvet Dream" %}
+                        <img src="{% static 'images/red_velvet.jpg' %}"
+                             alt="{{ cake.name }}"
+                             style="height:220px;width:100%;object-fit:cover;object-position:center;display:block;">
+                    {% elif cake.name == "Butterscotch Bliss" %}
+                        <img src="{% static 'images/buttershoch.png' %}"
+                             alt="{{ cake.name }}"
+                             style="height:220px;width:100%;object-fit:cover;object-position:center;display:block;">
+                    {% elif cake.name == "Strawberry Surprise" %}
+                        <img src="{% static 'images/strwaberry.jpg' %}"
+                             alt="{{ cake.name }}"
+                             style="height:220px;width:100%;object-fit:cover;object-position:center;display:block;">
+                    {% elif cake.name == "Vanilla Elegance" %}
+                        <img src="{% static 'images/vanilla.jpg' %}"
+                             alt="{{ cake.name }}"
+                             style="height:220px;width:100%;object-fit:cover;object-position:center;display:block;">
+                    {% elif cake.name == "Pineapple Paradise" %}
+                        <img src="{% static 'images/pineapple.jpg' %}"
+                             alt="{{ cake.name }}"
+                             style="height:220px;width:100%;object-fit:cover;object-position:center;display:block;">
+                    {% else %}
+                        <div style="height:220px;
+                                    background:linear-gradient(135deg, #FFF0F5, #FFE4E1);
+                                    display:flex;align-items:center;
+                                    justify-content:center;font-size:80px;">
+                            🎂
+                        </div>
+                    {% endif %}
+
+                    <div style="padding:20px;">
+                        <span style="background:#FF6B8A;color:white;padding:4px 14px;
+                                     border-radius:20px;font-size:12px;font-weight:600;">
+                            {{ cake.category }}
+                        </span>
+                        <h5 style="margin-top:12px;font-weight:700;font-size:1.1rem;">{{ cake.name }}</h5>
+                        <p style="color:#888;font-size:0.9rem;margin-top:5px;">
+                            {{ cake.description|truncatewords:10 }}
+                        </p>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+                            <span style="color:#FF6B8A;font-size:22px;font-weight:800;">₹{{ cake.price }}</span>
+                            <span style="color:#f59e0b;font-weight:600;">⭐ {{ cake.rating }}</span>
+                        </div>
+                        <a href="{% url 'customize' %}"
+                           style="display:block;background:linear-gradient(135deg,#FF6B8A,#ff8fab);
+                                  color:white;text-align:center;padding:12px;border-radius:25px;
+                                  margin-top:15px;text-decoration:none;font-weight:700;
+                                  box-shadow:0 4px 15px rgba(255,107,138,0.3);">
+                            Customize
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===================== DELIVERY SECTION ===================== -->
+<section style="padding:60px 0;background:#FFF9FB;">
+    <div class="container">
+        <h2 class="text-center mb-2" style="font-weight:800;">🚚 Delivery Options</h2>
+        <p class="text-center mb-5" style="color:#888;">Schedule your cake delivery and track it in real time</p>
+
+        <div class="row g-4">
+
+            <!-- LEFT: Schedule Delivery -->
+            <div class="col-md-5">
+                <div style="background:white;border-radius:20px;padding:30px;
+                            box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+                    <h5 style="font-weight:700;margin-bottom:20px;">📅 Schedule Your Delivery</h5>
+
+                    <!-- Date Picker -->
+                    <div style="margin-bottom:20px;">
+                        <label style="font-weight:600;font-size:14px;color:#555;
+                                      margin-bottom:8px;display:block;">
+                            🗓️ Select Delivery Date
+                        </label>
+                        <input type="date" id="deliveryDate"
+                               style="width:100%;padding:12px 15px;
+                                      border:2px solid #FFE4E1;border-radius:12px;
+                                      font-size:14px;outline:none;
+                                      font-family:'Poppins',sans-serif;"
+                               onfocus="this.style.borderColor='#FF6B8A'"
+                               onblur="this.style.borderColor='#FFE4E1'">
+                    </div>
+
+                    <!-- Time Slots -->
+                    <div style="margin-bottom:20px;">
+                        <label style="font-weight:600;font-size:14px;color:#555;
+                                      margin-bottom:10px;display:block;">
+                            ⏰ Select Time Slot
+                        </label>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                            <div onclick="selectSlot(this)"
+                                 style="border:2px solid #FFE4E1;border-radius:12px;padding:12px;
+                                        text-align:center;cursor:pointer;font-size:13px;font-weight:600;">
+                                🌅 9AM - 11AM
+                            </div>
+                            <div onclick="selectSlot(this)"
+                                 style="border:2px solid #FFE4E1;border-radius:12px;padding:12px;
+                                        text-align:center;cursor:pointer;font-size:13px;font-weight:600;">
+                                ☀️ 11AM - 1PM
+                            </div>
+                            <div onclick="selectSlot(this)"
+                                 style="border:2px solid #FFE4E1;border-radius:12px;padding:12px;
+                                        text-align:center;cursor:pointer;font-size:13px;font-weight:600;">
+                                🌤️ 2PM - 4PM
+                            </div>
+                            <div onclick="selectSlot(this)"
+                                 style="border:2px solid #FFE4E1;border-radius:12px;padding:12px;
+                                        text-align:center;cursor:pointer;font-size:13px;font-weight:600;">
+                                🌆 5PM - 7PM
+                            </div>
+                            <div onclick="selectSlot(this)"
+                                 style="border:2px solid #FFE4E1;border-radius:12px;padding:12px;
+                                        text-align:center;cursor:pointer;font-size:13px;font-weight:600;">
+                                🌙 7PM - 9PM
+                            </div>
+                            <div onclick="selectSlot(this)"
+                                 style="border:2px solid #FFE4E1;border-radius:12px;padding:12px;
+                                        text-align:center;cursor:pointer;font-size:13px;
+                                        font-weight:600;color:#FF6B8A;">
+                                ⚡ Express
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Charges -->
+                    <div style="background:#FFF0F5;border-radius:12px;
+                                padding:15px;margin-bottom:20px;">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                            <span style="font-size:14px;color:#666;">Standard Delivery</span>
+                            <span style="font-weight:700;color:#4CAF50;">FREE</span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                            <span style="font-size:14px;color:#666;">Express Delivery</span>
+                            <span style="font-weight:700;color:#FF6B8A;">₹49</span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;">
+                            <span style="font-size:14px;color:#666;">Midnight Delivery</span>
+                            <span style="font-weight:700;color:#FF6B8A;">₹99</span>
+                        </div>
+                    </div>
+
+                    <button onclick="confirmDelivery()"
+                            style="width:100%;background:linear-gradient(135deg,#FF6B8A,#ff8fab);
+                                   color:white;border:none;padding:14px;border-radius:25px;
+                                   font-weight:700;font-size:16px;cursor:pointer;
+                                   box-shadow:0 4px 15px rgba(255,107,138,0.3);">
+                        Confirm Delivery Slot ✅
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT: Live Tracking -->
+            <div class="col-md-7">
+                <div style="background:white;border-radius:20px;padding:30px;
+                            box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+                    <h5 style="font-weight:700;margin-bottom:20px;">📍 Live Order Tracking</h5>
+
+                    <!-- Status Steps -->
+                    <div style="margin-bottom:25px;">
+
+                        <!-- Step 1 -->
+                        <div style="display:flex;align-items:flex-start;margin-bottom:15px;">
+                            <div id="step1-icon"
+                                 style="width:45px;height:45px;background:#FF6B8A;border-radius:50%;
+                                        display:flex;align-items:center;justify-content:center;
+                                        font-size:20px;flex-shrink:0;">✅</div>
+                            <div style="width:2px;background:#FFE4E1;margin:45px 15px 0 15px;height:25px;"></div>
+                            <div style="padding-top:8px;">
+                                <div style="font-weight:700;font-size:15px;">Order Confirmed</div>
+                                <div style="color:#888;font-size:13px;">Your order has been placed</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div style="display:flex;align-items:flex-start;margin-bottom:15px;">
+                            <div id="step2-icon"
+                                 style="width:45px;height:45px;background:#FF6B8A;border-radius:50%;
+                                        display:flex;align-items:center;justify-content:center;
+                                        font-size:20px;flex-shrink:0;">👨‍🍳</div>
+                            <div style="width:2px;background:#FFE4E1;margin:45px 15px 0 15px;height:25px;"></div>
+                            <div style="padding-top:8px;">
+                                <div style="font-weight:700;font-size:15px;">Being Baked 🔥</div>
+                                <div style="color:#888;font-size:13px;">Our baker is preparing your cake</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div style="display:flex;align-items:flex-start;margin-bottom:15px;">
+                            <div id="step3-icon"
+                                 style="width:45px;height:45px;background:#ddd;border-radius:50%;
+                                        display:flex;align-items:center;justify-content:center;
+                                        font-size:20px;flex-shrink:0;">🚚</div>
+                            <div style="width:2px;background:#FFE4E1;margin:45px 15px 0 15px;height:25px;"></div>
+                            <div style="padding-top:8px;">
+                                <div style="font-weight:700;font-size:15px;color:#aaa;">Out for Delivery</div>
+                                <div style="color:#bbb;font-size:13px;">Driver is on the way</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div style="display:flex;align-items:flex-start;">
+                            <div id="step4-icon"
+                                 style="width:45px;height:45px;background:#ddd;border-radius:50%;
+                                        display:flex;align-items:center;justify-content:center;
+                                        font-size:20px;flex-shrink:0;">🎂</div>
+                            <div style="padding-top:8px;margin-left:30px;">
+                                <div style="font-weight:700;font-size:15px;color:#aaa;">Delivered!</div>
+                                <div style="color:#bbb;font-size:13px;">Enjoy your cake! 🎉</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulate Button -->
+                    <button onclick="simulateTracking()"
+                            style="background:#FFF0F5;color:#FF6B8A;border:2px solid #FF6B8A;
+                                   padding:10px 20px;border-radius:25px;font-weight:700;
+                                   cursor:pointer;margin-bottom:20px;font-size:14px;">
+                        🔄 Simulate Live Tracking
+                    </button>
+
+                    <!-- Map -->
+                    <div style="border-radius:15px;overflow:hidden;border:2px solid #FFE4E1;">
+                        <div style="background:#FFE4E1;padding:8px 15px;
+                                    font-weight:600;font-size:13px;color:#FF6B8A;">
+                            🗺️ Driver Location (Live Map)
+                        </div>
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.9!2d75.8577!3d22.7196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd0b7eb9e815%3A0x3f2d5d1d74b9d5d0!2sIndore%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1234567890"
+                            width="100%"
+                            height="200"
+                            style="border:0;display:block;"
+                            allowfullscreen=""
+                            loading="lazy">
+                        </iframe>
+                    </div>
+
+                    <!-- Driver Info -->
+                    <div style="display:flex;align-items:center;gap:15px;margin-top:20px;
+                                background:#FFF0F5;padding:15px;border-radius:15px;">
+                        <div style="font-size:40px;">🛵</div>
+                        <div>
+                            <div style="font-weight:700;">Rahul Kumar</div>
+                            <div style="font-size:13px;color:#888;">Your Delivery Partner</div>
+                            <div style="font-size:13px;color:#FF6B8A;font-weight:600;">⭐ 4.8 • 2.3 km away</div>
+                        </div>
+                        <a href="tel:+919999999999"
+                           style="margin-left:auto;background:#FF6B8A;color:white;
+                                  padding:10px 18px;border-radius:25px;text-decoration:none;
+                                  font-weight:700;font-size:13px;">
+                            📞 Call
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ===================== DELIVERY SECTION END ===================== -->
+
+<!-- Why Choose Us -->
+<section style="padding:60px 0;background:#FFF9FB;">
+    <div class="container">
+        <h2 class="text-center mb-5" style="font-weight:800;">Why Choose SweetLayers?</h2>
+        <div class="row text-center">
+            <div class="col-md-3 mb-4">
+                <div style="background:white;padding:30px 20px;border-radius:20px;
+                            box-shadow:0 2px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size:50px;">🎨</div>
+                    <h5 style="font-weight:700;margin-top:15px;">Full Customization</h5>
+                    <p style="color:#888;font-size:0.9rem;">Design every detail of your cake your way</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div style="background:white;padding:30px 20px;border-radius:20px;
+                            box-shadow:0 2px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size:50px;">🚚</div>
+                    <h5 style="font-weight:700;margin-top:15px;">Fast Delivery</h5>
+                    <p style="color:#888;font-size:0.9rem;">Fresh cakes delivered to your doorstep</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div style="background:white;padding:30px 20px;border-radius:20px;
+                            box-shadow:0 2px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size:50px;">⭐</div>
+                    <h5 style="font-weight:700;margin-top:15px;">Top Quality</h5>
+                    <p style="color:#888;font-size:0.9rem;">Premium ingredients for every cake</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div style="background:white;padding:30px 20px;border-radius:20px;
+                            box-shadow:0 2px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size:50px;">💰</div>
+                    <h5 style="font-weight:700;margin-top:15px;">Best Prices</h5>
+                    <p style="color:#888;font-size:0.9rem;">Affordable cakes for every budget</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call To Action -->
+<section style="padding:80px 0;
+                background:linear-gradient(135deg, #FF6B8A, #ff8fab);
+                text-align:center;">
+    <div class="container">
+        <h2 style="color:white;font-weight:800;font-size:2.5rem;">
+            Ready to Create Your Dream Cake?
+        </h2>
+        <p style="color:rgba(255,255,255,0.9);font-size:1.1rem;margin-top:15px;">
+            Start customizing now and make every occasion unforgettable!
+        </p>
+        <a href="{% url 'customize' %}"
+           style="display:inline-block;background:white;color:#FF6B8A;
+                  padding:15px 40px;border-radius:50px;text-decoration:none;
+                  font-weight:800;font-size:1.1rem;margin-top:25px;
+                  box-shadow:0 8px 25px rgba(0,0,0,0.15);">
+            🎂 Customize Your Cake Now
+        </a>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script>
+function selectSlot(el) {
+    document.querySelectorAll('[onclick="selectSlot(this)"]').forEach(s => {
+        s.style.borderColor = '#FFE4E1';
+        s.style.background = 'white';
+        s.style.color = '#333';
+    });
+    el.style.borderColor = '#FF6B8A';
+    el.style.background = '#FF6B8A';
+    el.style.color = 'white';
+}
+
+function confirmDelivery() {
+    const date = document.getElementById('deliveryDate').value;
+    if (!date) {
+        alert('⚠️ Please select a delivery date first!');
+        return;
+    }
+    const slots = document.querySelectorAll('[onclick="selectSlot(this)"]');
+    let selectedSlot = '';
+    slots.forEach(s => {
+        if (s.style.background === 'rgb(255, 107, 138)') {
+            selectedSlot = s.textContent.trim();
+        }
+    });
+    if (!selectedSlot) {
+        alert('⚠️ Please select a time slot!');
+        return;
+    }
+    alert('✅ Delivery confirmed!\n📅 Date: ' + date + '\n⏰ Slot: ' + selectedSlot);
+}
+
+let trackingStep = 0;
+function simulateTracking() {
+    const steps = [
+        { id: 'step1-icon', color: '#FF6B8A' },
+        { id: 'step2-icon', color: '#FF6B8A' },
+        { id: 'step3-icon', color: '#FF6B8A' },
+        { id: 'step4-icon', color: '#4CAF50' },
+    ];
+    if (trackingStep < steps.length) {
+        document.getElementById(steps[trackingStep].id).style.background = steps[trackingStep].color;
+        trackingStep++;
+    } else {
+        trackingStep = 0;
+        steps.forEach((s, i) => {
+            document.getElementById(s.id).style.background = i < 2 ? '#FF6B8A' : '#ddd';
+        });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('deliveryDate').min = today;
+});
+</script>
+
+{% endblock %}

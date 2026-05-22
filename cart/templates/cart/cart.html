@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Shopping Cart - SweetLayers{% endblock %}
+{% block content %}
+
+<div class="container py-5">
+    <h2>🛒 Your Cart</h2>
+    
+    {% if cart_items %}
+    <div class="row mt-4">
+        <div class="col-md-8">
+            {% for item in cart_items %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5>{{ item.cake_name }}</h5>
+                            <p class="mb-1"><small>Flavor: {{ item.flavor|default:"N/A" }} | Size: {{ item.size|default:"N/A" }}</small></p>
+                            <p class="mb-0"><small>Shape: {{ item.shape|default:"N/A" }} | Cream: {{ item.cream_type|default:"N/A" }}</small></p>
+                            {% if item.toppings %}<p class="mb-0"><small>Toppings: {{ item.toppings }}</small></p>{% endif %}
+                            {% if item.message_on_cake %}<p class="mb-0"><small>Message: "{{ item.message_on_cake }}"</small></p>{% endif %}
+                        </div>
+                        <div class="text-end">
+                            <p class="price mb-1">₹{{ item.unit_price }} x {{ item.quantity }}</p>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-sm btn-outline-secondary" onclick="updateQty({{ item.id }}, 'decrease')">-</button>
+                                <span>{{ item.quantity }}</span>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="updateQty({{ item.id }}, 'increase')">+</button>
+                            </div>
+                            <a href="{% url 'remove_cart_item' item.id %}" class="btn btn-sm btn-danger mt-2">Remove</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header"><h5>Order Summary</h5></div>
+                <div class="card-body">
+                    <p>Subtotal: <strong>₹{{ cart.get_total_price }}</strong></p>
+                    <p>Delivery: <strong>₹{{ cart.get_delivery_charge }}</strong></p>
+                    <hr>
+                    <h4>Total: <span style="color:#E84A6F;">₹{{ cart.get_grand_total }}</span></h4>
+                    <a href="{% url 'checkout' %}" class="btn btn-pink w-100 mt-3">Proceed to Checkout</a>
+                    <a href="{% url 'clear_cart' %}" class="btn btn-outline-danger w-100 mt-2">Clear Cart</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <span style="font-size:80px;">🛒</span>
+        <h3>Your cart is empty</h3>
+        <a href="{% url 'customize' %}" class="btn btn-pink mt-3">Start Customizing</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function updateQty(itemId, action) {
+        fetch(`/cart/update/${itemId}/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({ action: action })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            }
+        });
+    }
+</script>
+{% endblock %}

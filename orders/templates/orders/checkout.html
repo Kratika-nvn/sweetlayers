@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - SweetLayers{% endblock %}
+{% block content %}
+
+<div class="container py-5">
+    <h2 class="mb-4">📋 Checkout</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div class="row">
+            <!-- Delivery Details -->
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>🚚 Delivery Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Full Address *</label>
+                            <textarea name="delivery_address" class="form-control" rows="3" 
+                                      placeholder="House/Flat No., Street, Landmark" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">City *</label>
+                                <input type="text" name="delivery_city" class="form-control" 
+                                       placeholder="Mumbai" value="Mumbai" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">State *</label>
+                                <input type="text" name="delivery_state" class="form-control" 
+                                       placeholder="Maharashtra" value="Maharashtra" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Pincode *</label>
+                                <input type="text" name="delivery_pincode" class="form-control" 
+                                       placeholder="400001" value="400001" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Delivery Date *</label>
+                                <input type="date" name="delivery_date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Delivery Slot *</label>
+                                <select name="delivery_slot" class="form-control" required>
+                                    <option value="MORNING">🌅 Morning (9 AM - 12 PM)</option>
+                                    <option value="AFTERNOON">☀️ Afternoon (1 PM - 5 PM)</option>
+                                    <option value="EVENING">🌙 Evening (6 PM - 9 PM)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Delivery Instructions (Optional)</label>
+                            <textarea name="delivery_instructions" class="form-control" rows="2" 
+                                      placeholder="Any special instructions for delivery..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Items -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>🎂 Order Items</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for item in cart_items %}
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                            <div>
+                                <h6>{{ item.cake_name }}</h6>
+                                <small class="text-muted">
+                                    {% if item.flavor %}Flavor: {{ item.flavor }} | {% endif %}
+                                    {% if item.size %}Size: {{ item.size }} | {% endif %}
+                                    {% if item.shape %}Shape: {{ item.shape }}{% endif %}
+                                </small>
+                                {% if item.cream_type %}
+                                <br><small class="text-muted">Cream: {{ item.cream_type }}</small>
+                                {% endif %}
+                                {% if item.toppings %}
+                                <br><small class="text-muted">Toppings: {{ item.toppings }}</small>
+                                {% endif %}
+                                {% if item.message_on_cake %}
+                                <br><small class="text-muted">Message: "{{ item.message_on_cake }}"</small>
+                                {% endif %}
+                            </div>
+                            <div class="text-end">
+                                <span class="fw-bold">₹{{ item.unit_price }} x {{ item.quantity }}</span>
+                                <br><span class="price">₹{{ item.get_subtotal }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="col-md-4">
+                <div class="card" style="position: sticky; top: 100px;">
+                    <div class="card-header">
+                        <h5>💰 Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal</span>
+                            <span>₹{{ cart.get_total_price }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Delivery Charge</span>
+                            <span>{% if cart.get_delivery_charge == 0 %}<span class="text-success">FREE</span>{% else %}₹{{ cart.get_delivery_charge }}{% endif %}</span>
+                        </div>
+                        
+                        <!-- Coupon Section -->
+                        <div class="my-3 p-3" style="background: #FFF5F5; border-radius: 10px;">
+                            <label class="form-label fw-bold">🎫 Have a Coupon?</label>
+                            <div class="input-group">
+                                <input type="text" id="couponCode" class="form-control" placeholder="Enter code">
+                                <button type="button" class="btn btn-outline-pink" onclick="applyCoupon()">Apply</button>
+                            </div>
+                            <small id="couponMessage" class="text-success"></small>
+                        </div>
+                        
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <h5>Total Amount</h5>
+                            <h4 style="color: #E84A6F;">₹<span id="grandTotal">{{ cart.get_grand_total }}</span></h4>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">💳 Payment Method</label>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="payment_method" value="RAZORPAY" checked>
+                                <label class="form-check-label">Online Payment (Razorpay)</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="payment_method" value="UPI">
+                                <label class="form-check-label">UPI</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="payment_method" value="CARD">
+                                <label class="form-check-label">Credit/Debit Card</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment_method" value="COD">
+                                <label class="form-check-label">Cash on Delivery</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-pink w-100 btn-lg">
+                            🎂 Place Order
+                        </button>
+                        <p class="text-muted text-center mt-2 small">
+                            By placing order, you agree to our Terms & Conditions
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Set minimum delivery date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const dateInput = document.querySelector('input[name="delivery_date"]');
+    if (dateInput) {
+        dateInput.min = tomorrow.toISOString().split('T')[0];
+    }
+    
+    function applyCoupon() {
+        const code = document.getElementById('couponCode').value.trim().toUpperCase();
+        const messageEl = document.getElementById('couponMessage');
+        
+        if (!code) {
+            messageEl.innerHTML = '<span class="text-danger">Please enter a coupon code</span>';
+            return;
+        }
+        
+        fetch('/cart/apply-coupon/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({ code: code })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                messageEl.innerHTML = `<span class="text-success">✅ ${data.message}</span>`;
+                document.getElementById('grandTotal').textContent = data.new_total;
+            } else {
+                messageEl.innerHTML = `<span class="text-danger">❌ ${data.error}</span>`;
+            }
+        })
+        .catch(err => {
+            messageEl.innerHTML = '<span class="text-danger">Error applying coupon</span>';
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Order Confirmed - SweetLayers{% endblock %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <span style="font-size: 80px;">🎉</span>
+        <h1 class="mt-3">Order Confirmed!</h1>
+        <p class="lead">Thank you for your order. Your cake is being prepared with love!</p>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Order Info Card -->
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5>📋 Order Details</h5>
+                    <span class="badge" style="background: #FF6B8A; font-size: 16px;">{{ order.get_status_icon }} {{ order.get_order_status_display }}</span>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p><strong>Order Number:</strong> <span class="text-pink">{{ order.order_number }}</span></p>
+                            <p><strong>Order Date:</strong> {{ order.created_at|date:"F d, Y" }}</p>
+                            <p><strong>Payment Status:</strong> {{ order.get_payment_status_display }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Delivery Date:</strong> {{ order.delivery_date|date:"F d, Y" }}</p>
+                            <p><strong>Delivery Slot:</strong> {{ order.get_delivery_slot_display }}</p>
+                            <p><strong>Address:</strong> {{ order.delivery_address }}, {{ order.delivery_city }}, {{ order.delivery_state }} - {{ order.delivery_pincode }}</p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- Order Items -->
+                    <h6>🎂 Ordered Items</h6>
+                    {% for item in order_items %}
+                    <div class="d-flex justify-content-between align-items-center mb-2 p-3" style="background: #FFF5F5; border-radius: 10px;">
+                        <div>
+                            <strong>{{ item.cake_name }}</strong> x {{ item.quantity }}
+                            <br><small class="text-muted">
+                                {% if item.flavor %}Flavor: {{ item.flavor }} | {% endif %}
+                                {% if item.size %}Size: {{ item.size }}{% endif %}
+                            </small>
+                            {% if item.message_on_cake %}
+                            <br><small class="text-muted">Message: "{{ item.message_on_cake }}"</small>
+                            {% endif %}
+                        </div>
+                        <div class="text-end">
+                            <span style="color: #E84A6F; font-weight: 700;">₹{{ item.subtotal }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                    <hr>
+                    
+                    <div class="d-flex justify-content-between">
+                        <span>Subtotal</span>
+                        <span>₹{{ order.subtotal }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Delivery Charge</span>
+                        <span>{% if order.delivery_charge == 0 %}<span class="text-success">FREE</span>{% else %}₹{{ order.delivery_charge }}{% endif %}</span>
+                    </div>
+                    {% if order.discount > 0 %}
+                    <div class="d-flex justify-content-between text-success">
+                        <span>Discount</span>
+                        <span>-₹{{ order.discount }}</span>
+                    </div>
+                    {% endif %}
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <h5>Total</h5>
+                        <h4 style="color: #E84A6F;">₹{{ order.total_amount }}</h4>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="text-center">
+                <a href="{% url 'track_order' order.order_number %}" class="btn btn-pink btn-lg me-3">
+                    📦 Track Order
+                </a>
+                <a href="{% url 'home' %}" class="btn btn-outline-pink btn-lg">
+                    🏠 Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
